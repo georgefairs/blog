@@ -60,11 +60,11 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: "JetBrains Mono",
-      cssVariable: "--font-jetbrains-mono",
+      name: "Geist",
+      cssVariable: "--font-geist",
       provider: fontProviders.google(),
-      fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
+      fallbacks: ["system-ui", "sans-serif"],
+      weights: [400, 500, 600, 700, 800],
       styles: ["normal", "italic"],
       formats: ["woff", "ttf"],
     },

@@ -2,30 +2,24 @@
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
-import Datetime from "./Datetime.astro";
-
-type Props = {
-  variant?: "h2" | "h3";
-} & CollectionEntry<"posts">;
-
+import config from "@/config";
+type Props = { variant?: "h2" | "h3" } & CollectionEntry<"posts">;
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
-
-const { title, description, ...props } = data;
+const date = new Intl.DateTimeFormat(Astro.currentLocale ?? config.site.lang, {
+  month: "short",
+  year: "numeric",
+  timeZone: data.timezone ?? config.site.timezone,
+}).format(data.pubDatetime);
 ---
 
-<li class="my-6">
-  <a
-    href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
-  >
-    <Heading transition:name={toTransitionName(title)}>
-      {title}
-    </Heading>
-  </a>
-  <Datetime {...props} />
-  <p>{description}</p>
+<li class="post-row">
+  <time datetime={data.pubDatetime.toISOString()}>{date}</time>
+  <Heading transition:name={toTransitionName(data.title)}>
+    <a
+      href={getPostUrl(id, filePath, Astro.currentLocale)}
+      title={data.description}>{data.title}</a
+    >
+  </Heading>
+  <span class="post-leader" aria-hidden="true"></span>
+  <span class="post-topic">{data.tags[0]}</span>
 </li>

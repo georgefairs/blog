@@ -6,8 +6,8 @@ Personal blog for **georgefairs.dev**, built on the [AstroPaper](https://github.
 
 - **Package manager:** npm (the pnpm lockfiles were removed). Vite is pinned to `^7` via `overrides` in `package.json` because Astro 6 rejects Vite 8.
 - **Config:** edit `astro-paper.config.ts` (site title, description, author, socials, features). `src/config.ts` just resolves defaults — don't edit it.
-- **Theme/colours:** `src/styles/theme.css` — seven CSS variables per block (`:root` = light, `[data-theme="dark"]` = dark). Currently "Minimal Mono".
-- **Font:** JetBrains Mono, configured in `astro.config.ts` (the `fonts:` block). The css variable `--font-jetbrains-mono` is referenced in `astro-paper.config.ts`'s consumer files (`Layout.astro`, `og.png.ts`, `posts/[...slug]/index.png.ts`) — keep all in sync if changing it.
+- **Theme/colours:** `src/styles/theme.css` — seven CSS variables per block (`:root` = light, `[data-theme="dark"]` = dark). Currently a quiet grey paper palette inspired by isthatyou.github.io/blog.html.
+- **Font:** Geist (sans-serif body and headings; Georgia for navigation and the homepage introduction), configured in `astro.config.ts` (the `fonts:` block). The css variable `--font-geist` is referenced in `astro-paper.config.ts`'s consumer files (`Layout.astro`, `og.png.ts`, `posts/[...slug]/index.png.ts`) — keep all in sync if changing it.
 
 ## Commands
 
