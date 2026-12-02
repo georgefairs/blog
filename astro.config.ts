@@ -60,13 +60,22 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: "Geist",
-      cssVariable: "--font-geist",
+      name: "DM Sans",
+      cssVariable: "--font-dm-sans",
       provider: fontProviders.google(),
       fallbacks: ["system-ui", "sans-serif"],
-      weights: [400, 500, 600, 700, 800],
+      weights: [400, 500, 600, 700],
       styles: ["normal", "italic"],
       formats: ["woff", "ttf"],
+    },
+    {
+      name: "Lora",
+      cssVariable: "--font-lora",
+      provider: fontProviders.google(),
+      fallbacks: ["Georgia", "serif"],
+      weights: [400, 500, 600, 700],
+      styles: ["normal", "italic"],
+      formats: ["woff"],
     },
   ],
   env: {

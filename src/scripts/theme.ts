@@ -4,10 +4,7 @@ const DARK = "dark";
 
 function getPreferredTheme(): string {
   const stored = localStorage.getItem(THEME_KEY);
-  if (stored) return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? DARK
-    : LIGHT;
+  return stored === DARK ? DARK : LIGHT;
 }
 
 // Reuse the value already set by the inline FOUC-prevention script if available.
@@ -24,7 +21,11 @@ function reflect(): void {
   const root = document.firstElementChild;
   root?.setAttribute("data-theme", themeValue);
   root?.classList.toggle("dark", themeValue === DARK);
-  document.querySelector("#theme-btn")?.setAttribute("aria-label", themeValue);
+  const button = document.querySelector("#theme-btn");
+  button?.setAttribute(
+    "aria-label",
+    `Switch to ${themeValue === DARK ? LIGHT : DARK} mode`
+  );
 
   // Fill <meta name="theme-color"> with the computed background colour so
   // Android's browser chrome matches the page background.
@@ -47,23 +48,17 @@ setup();
 // Re-run after View Transitions navigation.
 document.addEventListener("astro:after-swap", setup);
 
-// Carry the theme-color value across View Transitions to prevent the
-// Android navigation bar from flashing during page transitions.
+// Apply the current theme to the incoming document before it is displayed.
+// This preserves the palette during client-side navigation, including Back/Forward.
 document.addEventListener("astro:before-swap", event => {
+  const next = (event as { newDocument: Document }).newDocument;
+  next.documentElement.setAttribute("data-theme", themeValue);
+  next.documentElement.classList.toggle("dark", themeValue === DARK);
   const color = document
     .querySelector("meta[name='theme-color']")
     ?.getAttribute("content");
-  if (color) {
-    (event as { newDocument: Document }).newDocument
+  if (color)
+    next
       .querySelector("meta[name='theme-color']")
       ?.setAttribute("content", color);
-  }
 });
-
-// Sync with OS-level dark/light preference changes.
-window
-  .matchMedia("(prefers-color-scheme: dark)")
-  .addEventListener("change", ({ matches }) => {
-    themeValue = matches ? DARK : LIGHT;
-    persist();
-  });

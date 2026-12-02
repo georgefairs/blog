@@ -42,13 +42,13 @@ const isActive = (path: string) => {
   <nav aria-label="Main navigation">
     <a
       href={getRelativeLocaleUrl(locale, "")}
-      aria-current={currentPath === "/" || isActive("/posts")
+      aria-current={currentPath === "/" || isActive("/about")
         ? "page"
-        : undefined}>Blog</a
+        : undefined}>{t.nav.about}</a
     >
     <a
-      href={getRelativeLocaleUrl(locale, "about")}
-      aria-current={isActive("/about") ? "page" : undefined}>{t.nav.about}</a
+      href={getRelativeLocaleUrl(locale, "posts")}
+      aria-current={isActive("/posts") ? "page" : undefined}>Blog</a
     >
     <a
       href={getRelativeLocaleUrl(locale, "tags")}

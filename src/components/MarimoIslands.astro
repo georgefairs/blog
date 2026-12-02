@@ -72,7 +72,7 @@ const CDN = `https://cdn.jsdelivr.net/npm/@marimo-team/islands@${ISLANDS_VERSION
       "  --muted-foreground: var(--mz-muted-fg) !important;",
       "  --marimo-text-font: var(--font-app);",
       "  --marimo-heading-font: var(--font-app);",
-      "  --marimo-monospace-font: var(--font-app);",
+      "  --marimo-monospace-font: ui-monospace, SFMono-Regular, Menlo, monospace;",
       "}",
       ".bg-primary { background-color: var(--mz-accent) !important; }",
       ".text-primary { color: var(--mz-fg) !important; }",
@@ -117,26 +117,18 @@ const CDN = `https://cdn.jsdelivr.net/npm/@marimo-team/islands@${ISLANDS_VERSION
 </script>
 
 <style is:global>
-  /* Minimal Mono palette as inheritable props (pierce shadow DOM). */
+  /* Inherit the site's palette; notebook widgets follow every theme change. */
   .marimo-islands {
-    --mz-bg: #ffffff;
-    --mz-fg: #1a1a1a;
-    --mz-border: #e5e7eb;
-    --mz-muted: #f3f4f6;
-    --mz-muted-fg: #6b7280;
-    --mz-accent: #111827;
-    --mz-accent-fg: #ffffff;
-    /* Plot is one baked grayscale image; darken its ink for light backgrounds. */
+    --mz-bg: var(--background);
+    --mz-fg: var(--foreground);
+    --mz-border: var(--border);
+    --mz-muted: var(--muted);
+    --mz-muted-fg: var(--muted-foreground);
+    --mz-accent: var(--accent);
+    --mz-accent-fg: var(--accent-foreground);
     --mz-plot-filter: brightness(0.5);
   }
   :root[data-theme="dark"] .marimo-islands {
-    --mz-bg: #111111;
-    --mz-fg: #e5e5e5;
-    --mz-border: #2a2a2a;
-    --mz-muted: #1f1f1f;
-    --mz-muted-fg: #a1a1aa;
-    --mz-accent: #fafafa;
-    --mz-accent-fg: #111111;
     --mz-plot-filter: none;
   }
 
@@ -144,7 +136,7 @@ const CDN = `https://cdn.jsdelivr.net/npm/@marimo-team/islands@${ISLANDS_VERSION
   .marimo-islands .marimo {
     --marimo-text-font: var(--font-app);
     --marimo-heading-font: var(--font-app);
-    --marimo-monospace-font: var(--font-app);
+    --marimo-monospace-font: ui-monospace, SFMono-Regular, Menlo, monospace;
     --background: var(--mz-bg);
     --foreground: var(--mz-fg);
     --border: var(--mz-border);

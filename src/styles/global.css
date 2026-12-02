@@ -51,9 +51,10 @@ body {
   margin-bottom: 2.5rem;
 }
 .site-name {
-  font-size: clamp(2.125rem, 4.6vw, 2.875rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(2.25rem, 4.6vw, 3.125rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
   line-height: 1.05;
 }
 .site-header nav {
@@ -61,10 +62,8 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.5rem;
-  font:
-    1.1875rem Georgia,
-    "Times New Roman",
-    serif;
+  font-size: 1rem;
+  font-weight: 500;
 }
 .site-header nav a:hover,
 .site-header nav a[aria-current="page"] {
@@ -79,18 +78,71 @@ body {
   height: 2rem;
   color: var(--muted-foreground);
 }
-.blog-intro {
-  margin-bottom: 2.375rem;
+.home-about {
+  max-width: 46rem;
 }
-.blog-intro h1 {
-  font:
-    italic 1.875rem/1.25 Georgia,
-    "Times New Roman",
-    serif;
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
 }
-.blog-intro p {
-  margin-top: 0.625rem;
+.section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.featured-posts {
+  margin-top: 3.5rem;
+}
+.bio {
+  font-size: 1.1875rem;
+}
+.bio > p:first-child {
+  margin-top: 0;
+}
+.bio h2 {
+  font: 500 0.9375rem var(--font-app);
+  margin-top: 1.75rem;
+}
+.bio ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+.bio li {
+  padding: 0;
+  margin: 0;
+  font: 400 0.9375rem var(--font-app);
+}
+.bio > p:last-child {
+  font-style: italic;
+  color: var(--muted-foreground);
   font-size: 1rem;
+}
+.page-heading {
+  margin: 0;
+  color: var(--foreground);
+  font:
+    500 clamp(2rem, 3.5vw, 2.75rem)/1.2 var(--font-editorial),
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.page-description {
+  color: var(--muted-foreground);
+  margin-block: 0.75rem 2rem;
+}
+.breadcrumbs {
+  margin-block: 0 1.25rem;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
 }
 .post-row {
@@ -167,12 +219,25 @@ main[data-pagefind-body] {
 }
 .app-prose {
   max-width: 46rem;
-  font-size: 1.0625rem;
-  line-height: 1.8;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.85;
 }
 .app-prose h2,
 .app-prose h3 {
-  letter-spacing: -0.02em;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.app-prose a {
+  text-decoration-style: solid;
+  text-decoration-color: var(--border);
+}
+.app-prose a:hover {
+  text-decoration-color: var(--accent);
+}
+.bio h2 {
+  font-family: var(--font-app);
 }
 .app-prose :is(code, pre, kbd) {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
