@@ -3,16 +3,12 @@ title: "About"
 description: "A bit about me and this blog."
 ---
 
-I'm George Fairs. This is my corner of the web for personal musings, research, and
-investigations into whatever I find interesting — usually somewhere in the overlap of
-**complexity**, **science**, and **machine learning**.
-
-Expect a mix: half-formed ideas worked out in public, deeper dives into things that
-caught my attention, and the occasional write-up of something I built or read.
+I'm George. I made this site to give myself a reason to write more. I'll mostly be
+writing about complexity, science, and machine learning, or whatever else I get
+distracted by.
 
 ## Elsewhere
 
 - [GitHub](https://github.com/georgefairs)
 - [LinkedIn](https://www.linkedin.com/in/george-fairs-785368145/)
-
-Thanks for reading.
+- [Google Scholar](https://scholar.google.com/citations?user=OdjYDYcAAAAJ)
